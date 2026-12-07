@@ -1,0 +1,85 @@
+
+{% extends "base.html" %}
+
+{% block title %}My Profile | Smart Campus{% endblock %}
+
+{% block content %}
+
+<div class="profile-page">
+
+    <div class="profile-heading">
+        <h2>My Profile</h2>
+        <p>View and update your personal and academic information.</p>
+    </div>
+
+    <div class="profile-card">
+
+        <div class="profile-header">
+            <div class="profile-avatar">
+                {{ student.full_name[0]|upper if student.full_name else 'S' }}
+            </div>
+
+            <div>
+                <h3>{{ student.full_name }}</h3>
+                <p>Student Account</p>
+            </div>
+        </div>
+
+        <div class="profile-details">
+
+            <div class="profile-item">
+                <label>Student ID</label>
+                <p>{{ student.student_id }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>Full Name</label>
+                <p>{{ student.full_name }}</p>
+            </div>
+
+            <div class="profile-item">
+                <label>Email Address</label>
+                <p>{{ student.email }}</p>
+            </div>
+
+        </div>
+
+        <div class="profile-divider"></div>
+
+        <h3 class="edit-profile-heading">Update Profile</h3>
+
+        <form method="POST"
+              action="{{ url_for('student.update_profile') }}">
+
+            <input type="hidden" name="csrf_token"
+                   value="{{ csrf_token() }}">
+
+            <div class="profile-form-group">
+                <label for="phone">Phone Number</label>
+                <input type="text"
+                       id="phone"
+                       name="phone"
+                       value="{{ student.phone or '' }}"
+                       placeholder="Enter your phone number">
+            </div>
+
+            <div class="profile-form-group">
+                <label for="course">Course</label>
+                <input type="text"
+                       id="course"
+                       name="course"
+                       value="{{ student.course or '' }}"
+                       placeholder="Enter your course">
+            </div>
+
+            <button type="submit" class="btn">
+                Update Profile
+            </button>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

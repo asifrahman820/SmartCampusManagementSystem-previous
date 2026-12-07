@@ -1,0 +1,218 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Registration | Smart Campus{% endblock %}
+
+{% block content %}
+
+<section class="login-page registration-page">
+
+    <!-- LEFT IMAGE SECTION -->
+
+    <div class="login-image-section registration-image">
+
+        <div class="login-image-overlay"></div>
+
+        <div class="login-image-content">
+
+            <span class="section-tag">
+                JOIN SMART CAMPUS
+            </span>
+
+            <h1>
+                Start Your<br>
+                Campus <span>Journey.</span>
+            </h1>
+
+            <p>
+                Create your student account to access academic
+                information, campus resources
+                and university services.
+            </p>
+
+            <div class="login-image-note">
+                One account. Everything you need for campus life.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT REGISTRATION SECTION -->
+
+    <div class="login-form-section registration-form-section">
+
+        <div class="login-card registration-card">
+
+            <div class="login-logo">
+                <span class="login-logo-icon">SC</span>
+                <span>Smart<span>Campus</span></span>
+            </div>
+
+
+            <div class="login-heading">
+
+                <span class="section-tag">
+                    STUDENT ACCOUNT
+                </span>
+
+                <h2>Create Account</h2>
+
+                <p>
+                    Enter your details to register with Smart Campus.
+                </p>
+
+            </div>
+
+
+            <form method="POST"
+                  action="{{ url_for('auth.register') }}"
+                  class="login-form registration-form">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+
+                <!-- FULL NAME -->
+
+                <div class="login-input-group">
+
+                    <label for="full_name">
+                        Full Name
+                    </label>
+
+                    <input type="text"
+                           id="full_name"
+                           name="full_name"
+                           placeholder="Enter your full name"
+                           maxlength="100"
+                           autocomplete="name"
+                           required>
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="login-input-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="Enter your email address"
+                           maxlength="120"
+                           autocomplete="email"
+                           required>
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="login-input-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Minimum 8 characters"
+                           minlength="8"
+                           autocomplete="new-password"
+                           required>
+
+                    <small class="input-hint">
+                        Your password must contain at least 8 characters.
+                    </small>
+
+                </div>
+
+
+                <!-- PHONE -->
+
+                <div class="login-input-group">
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           placeholder="Enter your phone number"
+                           maxlength="20"
+                           autocomplete="tel">
+
+                </div>
+
+
+                <!-- COURSE -->
+
+                <div class="login-input-group">
+
+                    <label for="course">
+                        Course
+                    </label>
+
+                    <input type="text"
+                           id="course"
+                           name="course"
+                           placeholder="Enter your course"
+                           maxlength="100">
+
+                </div>
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <button type="submit"
+                        class="login-submit-btn registration-submit-btn">
+
+                    Create Student Account
+                    <span>→</span>
+
+                </button>
+
+            </form>
+
+
+            <div class="login-divider">
+                <span>ALREADY A MEMBER?</span>
+            </div>
+
+
+            <div class="login-register">
+
+                <p>
+                    Already registered with Smart Campus?
+                </p>
+
+                <a href="{{ url_for('auth.login') }}"
+                   class="register-link">
+
+                    Login to Your Account
+
+                </a>
+
+            </div>
+
+
+            <div class="login-security-note">
+                Your information is handled securely.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

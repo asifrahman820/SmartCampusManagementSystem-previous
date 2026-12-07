@@ -1,0 +1,304 @@
+
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard | Smart Campus{% endblock %}
+
+{% block content %}
+
+<section class="student-dashboard">
+
+    <!-- WELCOME BANNER -->
+
+    <div class="student-welcome-banner">
+
+        <div class="student-welcome-content">
+
+            <span class="student-dashboard-label">
+                SMART CAMPUS STUDENT PORTAL
+            </span>
+
+            <h1>
+                Welcome Back,
+                <span>{{ student.full_name }}</span>
+            </h1>
+
+            <p>
+                Manage your academic information, check your attendance,
+                view upcoming classes and stay connected with campus activities.
+            </p>
+
+            <div class="student-welcome-actions">
+
+                <a href="{{ url_for('student.profile') }}"
+                   class="student-primary-btn">
+                    My Profile
+                    <span>→</span>
+                </a>
+
+                <a href="{{ url_for('timetable.list_timetable') }}"
+                   class="student-outline-btn">
+                    View Timetable
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="student-welcome-decoration">
+            <div class="student-decoration-circle"></div>
+            <div class="student-decoration-inner">
+                <span>SC</span>
+                <small>STUDENT</small>
+            </div>
+        </div>
+
+    </div>
+
+
+    <!-- STUDENT INFORMATION -->
+
+    <div class="student-info-strip">
+
+        <div>
+            <span>STUDENT NAME</span>
+            <strong>{{ student.full_name }}</strong>
+        </div>
+
+        <div>
+            <span>EMAIL ADDRESS</span>
+            <strong>{{ student.email }}</strong>
+        </div>
+
+        <div>
+            <span>COURSE</span>
+            <strong>{{ student.course or 'Not specified' }}</strong>
+        </div>
+
+        <div>
+            <span>PHONE NUMBER</span>
+            <strong>{{ student.phone or 'Not specified' }}</strong>
+        </div>
+
+    </div>
+
+
+    <!-- DASHBOARD STATISTICS -->
+
+    <div class="student-section-heading">
+
+        <div>
+            <span class="student-section-tag">YOUR OVERVIEW</span>
+            <h2>Academic Summary</h2>
+            <p>Important information about your campus activities.</p>
+        </div>
+
+    </div>
+
+
+    <div class="student-stat-grid">
+
+        <div class="student-stat-card">
+
+            <div class="student-stat-icon green-icon">AT</div>
+
+            <div>
+                <span>Attendance</span>
+                <h3>{{ attendance_percentage }}%</h3>
+                <small>Present attendance rate</small>
+            </div>
+
+        </div>
+
+
+        <div class="student-stat-card">
+
+            <div class="student-stat-icon orange-icon">CL</div>
+
+            <div>
+                <span>Total Classes</span>
+                <h3>{{ total_classes }}</h3>
+                <small>Recorded attendance entries</small>
+            </div>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- ATTENDANCE SECTION -->
+
+    <div class="student-section-heading">
+
+        <div>
+            <span class="student-section-tag">ACADEMIC PERFORMANCE</span>
+            <h2>My Attendance</h2>
+            <p>Your current attendance record.</p>
+        </div>
+
+        <a href="{{ url_for('attendance.list_attendance') }}"
+           class="student-view-link">
+            View All
+            <span>→</span>
+        </a>
+
+    </div>
+
+
+    <div class="student-attendance-panel">
+
+        <div class="attendance-main">
+
+            <div class="attendance-percentage">
+                {{ attendance_percentage }}%
+            </div>
+
+            <div>
+                <h3>Attendance Rate</h3>
+                <p>
+                    Based on {{ total_classes }} recorded attendance entries.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="attendance-progress">
+            <div class="attendance-progress-fill"
+                 style="width: {{ attendance_percentage }}%;">
+            </div>
+        </div>
+
+        <div class="attendance-breakdown">
+
+            <div>
+                <span class="attendance-dot present-dot"></span>
+                <span>Present</span>
+                <strong>{{ present_classes }}</strong>
+            </div>
+
+            <div>
+                <span class="attendance-dot absent-dot"></span>
+                <span>Absent</span>
+                <strong>{{ absent_classes }}</strong>
+            </div>
+
+            <div>
+                <span class="attendance-dot late-dot"></span>
+                <span>Late</span>
+                <strong>{{ late_classes }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- TIMETABLE -->
+
+    <div class="student-two-column">
+
+        <!-- UPCOMING CLASSES -->
+
+        <div class="student-content-card">
+
+            <div class="student-card-heading">
+
+                <div>
+                    <span class="student-section-tag">ACADEMIC SCHEDULE</span>
+                    <h2>Upcoming Classes</h2>
+                </div>
+
+                <a href="{{ url_for('timetable.list_timetable') }}">
+                    View All →
+                </a>
+
+            </div>
+
+
+            {% if timetable_records %}
+
+                <div class="student-record-list">
+
+                    {% for item in timetable_records %}
+
+                        <div class="student-record-item">
+
+                            <div class="record-date-box">
+                                <strong>
+                                    {{ item.class_date.strftime('%d') }}
+                                </strong>
+                                <small>
+                                    {{ item.class_date.strftime('%b') }}
+                                </small>
+                            </div>
+
+                            <div class="record-details">
+
+                                <h4>{{ item.subject }}</h4>
+
+                                <p>
+                                    {{ item.course_name }}
+                                    {% if item.room_number %}
+                                        · Room {{ item.room_number }}
+                                    {% endif %}
+                                </p>
+
+                                <small>
+                                    {{ item.start_time.strftime('%H:%M') }}
+                                    -
+                                    {{ item.end_time.strftime('%H:%M') }}
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="student-empty-state">
+                    <div>TT</div>
+                    <h3>No Upcoming Classes</h3>
+                    <p>Your upcoming class schedule will appear here.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+    </div>
+
+
+    <!-- QUICK ACCESS -->
+
+    <div class="student-quick-access">
+
+        <div>
+            <span class="student-section-tag">QUICK ACCESS</span>
+            <h2>Campus Services</h2>
+            <p>Access your frequently used student services.</p>
+        </div>
+
+        <div class="student-quick-links">
+
+            <a href="{{ url_for('student.profile') }}">
+                My Profile
+                <span>→</span>
+            </a>
+
+            <a href="{{ url_for('attendance.list_attendance') }}">
+                Attendance
+                <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

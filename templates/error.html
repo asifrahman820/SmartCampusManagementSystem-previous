@@ -1,0 +1,20 @@
+
+{% extends "base.html" %}
+
+{% block title %}Error {{ error_code }} | Smart Campus{% endblock %}
+
+{% block content %}
+
+<div class="form-container text-center">
+
+    <h2>Error {{ error_code }}</h2>
+
+    <p>{{ error_message }}</p>
+
+    <a href="{{ url_for('home') }}" class="btn">
+        Return to Homepage
+    </a>
+
+</div>
+
+{% endblock %}

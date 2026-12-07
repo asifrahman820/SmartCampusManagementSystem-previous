@@ -1,0 +1,87 @@
+
+{% extends "base.html" %}
+
+{% block title %}Staff Management | Smart Campus{% endblock %}
+
+{% block content %}
+
+<h2>Staff Management</h2>
+
+<div class="dashboard-header">
+
+    <p>Manage university staff accounts and department information.</p>
+
+    <a href="{{ url_for('staff.add_staff') }}" class="btn">
+        Add New Staff
+    </a>
+
+</div>
+
+
+<div class="table-container">
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Department</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for member in staff_members %}
+
+            <tr>
+
+                <td>{{ member.staff_id }}</td>
+                <td>{{ member.full_name }}</td>
+                <td>{{ member.email }}</td>
+                <td>{{ member.phone or '-' }}</td>
+                <td>{{ member.department or '-' }}</td>
+
+                <td>
+
+                    <a href="{{ url_for('staff.edit_staff', staff_id=member.staff_id) }}"
+                       class="btn">
+                        Edit
+                    </a>
+
+                    <form method="POST"
+                          action="{{ url_for('staff.delete_staff', staff_id=member.staff_id) }}">
+
+                        <input type="hidden" name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <button type="submit"
+                                class="btn btn-danger"
+                                onclick="return confirm('Delete this staff account?');">
+                            Delete
+                        </button>
+
+                    </form>
+
+                </td>
+
+            </tr>
+
+            {% else %}
+
+            <tr>
+                <td colspan="6">No staff records found.</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+</div>
+
+{% endblock %}

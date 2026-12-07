@@ -1,0 +1,327 @@
+
+{% extends "base.html" %}
+
+{% block title %}University Timetable | Smart Campus{% endblock %}
+
+{% block content %}
+
+<section class="timetable-page">
+
+    <!-- PAGE HEADER -->
+
+    <div class="timetable-header">
+
+        <div>
+            <span class="timetable-label">SMART CAMPUS PORTAL</span>
+            <h1>University Timetable</h1>
+            <p>View and manage university classes and academic schedules.</p>
+        </div>
+
+        {% if session.get('role') == 'staff' %}
+            <div class="timetable-header-badge">
+                STAFF MANAGEMENT
+            </div>
+        {% endif %}
+
+    </div>
+
+
+    <!-- ADD OR EDIT TIMETABLE -->
+
+    {% if session.get('role') == 'staff' %}
+
+        <div class="timetable-form-card">
+
+            <div class="timetable-card-heading">
+
+                <div>
+                    <span class="timetable-label">TIMETABLE MANAGEMENT</span>
+
+                    <h2>
+                        {% if edit_mode %}
+                            Update Timetable
+                        {% else %}
+                            Add New Timetable
+                        {% endif %}
+                    </h2>
+
+                    <p>
+                        Enter the course, subject, classroom and class schedule details.
+                    </p>
+                </div>
+
+                <div class="timetable-form-icon">TT</div>
+
+            </div>
+
+
+            <form method="POST"
+                  action="{% if edit_mode %}{{ url_for('timetable.edit_timetable', timetable_id=edit_record.timetable_id) }}{% else %}{{ url_for('timetable.add_timetable') }}{% endif %}"
+                  class="timetable-form">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+
+                <div class="timetable-form-grid">
+
+                    <div class="timetable-field">
+
+                        <label for="course_name">Course Name</label>
+
+                        <input type="text"
+                               id="course_name"
+                               name="course_name"
+                               value="{{ edit_record.course_name if edit_mode else '' }}"
+                               placeholder="Enter course name"
+                               required>
+
+                    </div>
+
+
+                    <div class="timetable-field">
+
+                        <label for="subject">Subject</label>
+
+                        <input type="text"
+                               id="subject"
+                               name="subject"
+                               value="{{ edit_record.subject if edit_mode else '' }}"
+                               placeholder="Enter subject name"
+                               required>
+
+                    </div>
+
+
+                    <div class="timetable-field">
+
+                        <label for="room_number">Room Number</label>
+
+                        <input type="text"
+                               id="room_number"
+                               name="room_number"
+                               value="{{ edit_record.room_number if edit_mode else '' }}"
+                               placeholder="Enter classroom number">
+
+                    </div>
+
+
+                    <div class="timetable-field">
+
+                        <label for="class_date">Class Date</label>
+
+                        <input type="date"
+                               id="class_date"
+                               name="class_date"
+                               value="{{ edit_record.class_date.isoformat() if edit_mode else '' }}"
+                               required>
+
+                    </div>
+
+
+                    <div class="timetable-field">
+
+                        <label for="start_time">Start Time</label>
+
+                        <input type="time"
+                               id="start_time"
+                               name="start_time"
+                               value="{{ edit_record.start_time.strftime('%H:%M') if edit_mode else '' }}"
+                               required>
+
+                    </div>
+
+
+                    <div class="timetable-field">
+
+                        <label for="end_time">End Time</label>
+
+                        <input type="time"
+                               id="end_time"
+                               name="end_time"
+                               value="{{ edit_record.end_time.strftime('%H:%M') if edit_mode else '' }}"
+                               required>
+
+                    </div>
+
+                </div>
+
+
+                <div class="timetable-form-actions">
+
+                    <button type="submit" class="timetable-primary-btn">
+
+                        {% if edit_mode %}
+                            Update Timetable
+                        {% else %}
+                            Add Timetable
+                        {% endif %}
+
+                    </button>
+
+                    {% if edit_mode %}
+
+                        <a href="{{ url_for('timetable.list_timetable') }}"
+                           class="timetable-secondary-btn">
+                            Cancel
+                        </a>
+
+                    {% endif %}
+
+                </div>
+
+            </form>
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- CLASS SCHEDULE -->
+
+    <div class="timetable-schedule-card">
+
+        <div class="timetable-schedule-heading">
+
+            <div>
+                <span class="timetable-label">ACADEMIC SCHEDULE</span>
+                <h2>Class Schedule</h2>
+                <p>University classes, subjects, rooms and timings.</p>
+            </div>
+
+            <div class="timetable-count">
+                <strong>{{ records|length }}</strong>
+                <span>Schedule Records</span>
+            </div>
+
+        </div>
+
+
+        <div class="timetable-table-wrapper">
+
+            <table class="timetable-table">
+
+                <thead>
+
+                    <tr>
+                        <th>Course</th>
+                        <th>Subject</th>
+                        <th>Room</th>
+                        <th>Date</th>
+                        <th>Start Time</th>
+                        <th>End Time</th>
+
+                        {% if session.get('role') == 'staff' %}
+                            <th>Actions</th>
+                        {% endif %}
+
+                    </tr>
+
+                </thead>
+
+
+                <tbody>
+
+                    {% for record in records %}
+
+                        <tr>
+
+                            <td>
+                                <strong class="timetable-course">
+                                    {{ record.course_name }}
+                                </strong>
+                            </td>
+
+                            <td>
+                                {{ record.subject }}
+                            </td>
+
+                            <td>
+                                <span class="timetable-room">
+                                    {{ record.room_number or 'Not assigned' }}
+                                </span>
+                            </td>
+
+                            <td>
+                                {{ record.class_date.strftime('%d %b %Y') }}
+                            </td>
+
+                            <td>
+                                <span class="timetable-time">
+                                    {{ record.start_time.strftime('%H:%M') }}
+                                </span>
+                            </td>
+
+                            <td>
+                                <span class="timetable-time">
+                                    {{ record.end_time.strftime('%H:%M') }}
+                                </span>
+                            </td>
+
+
+                            {% if session.get('role') == 'staff' %}
+
+                                <td>
+
+                                    <div class="timetable-actions">
+
+                                        <a href="{{ url_for('timetable.edit_timetable', timetable_id=record.timetable_id) }}"
+                                           class="timetable-edit-btn">
+                                            Edit
+                                        </a>
+
+
+                                        <form method="POST"
+                                              action="{{ url_for('timetable.delete_timetable', timetable_id=record.timetable_id) }}"
+                                              onsubmit="return confirm('Are you sure you want to delete this timetable?');">
+
+                                            <input type="hidden"
+                                                   name="csrf_token"
+                                                   value="{{ csrf_token() }}">
+
+                                            <button type="submit"
+                                                    class="timetable-delete-btn">
+                                                Delete
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                </td>
+
+                            {% endif %}
+
+                        </tr>
+
+                    {% else %}
+
+                        <tr>
+                            <td colspan="{{ 7 if session.get('role') == 'staff' else 6 }}"
+                                class="timetable-empty">
+
+                                <div class="timetable-empty-icon">TT</div>
+
+                                <strong>No Timetable Records</strong>
+
+                                <p>
+                                    No class schedules are currently available.
+                                </p>
+
+                            </td>
+                        </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
