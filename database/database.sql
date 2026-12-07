@@ -105,6 +105,17 @@ CREATE TABLE bookings (
 );
 
 
+-- 7. CAMPUS EVENTS TABLE
+CREATE TABLE campus_events (
+    event_id INT AUTO_INCREMENT PRIMARY KEY,
+    event_name VARCHAR(150) NOT NULL,
+    description TEXT,
+    event_date DATE NOT NULL,
+    location VARCHAR(100),
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
 -- 9. VERIFY DATABASE TABLES
 SHOW TABLES;
 
@@ -115,4 +126,5 @@ DESCRIBE staff;
 DESCRIBE attendance;
 DESCRIBE timetable;
 DESCRIBE bookings;
+DESCRIBE campus_events;
 

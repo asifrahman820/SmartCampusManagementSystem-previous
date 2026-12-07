@@ -136,6 +136,18 @@
         </div>
 
 
+        <div class="student-stat-card">
+
+            <div class="student-stat-icon orange-icon">EV</div>
+
+            <div>
+                <span>Upcoming Events</span>
+                <h3>{{ total_upcoming_events }}</h3>
+                <small>Available campus events</small>
+            </div>
+
+        </div>
+
     </div>
 
 
@@ -374,9 +386,77 @@
     </div>
 
 
-    <!-- EVENTS AND COMPLAINTS -->
+    <!-- EVENTS -->
 
     <div class="student-two-column">
+
+
+        <!-- CAMPUS EVENTS -->
+
+        <div class="student-content-card">
+
+            <div class="student-card-heading">
+
+                <div>
+                    <span class="student-section-tag">CAMPUS ACTIVITIES</span>
+                    <h2>Upcoming Events</h2>
+                </div>
+
+                <a href="{{ url_for('event.list_events') }}">
+                    View All →
+                </a>
+
+            </div>
+
+
+            {% if upcoming_events %}
+
+                <div class="student-record-list">
+
+                    {% for event in upcoming_events %}
+
+                        <div class="student-record-item">
+
+                            <div class="event-date-box">
+                                <strong>
+                                    {{ event.event_date.strftime('%d') }}
+                                </strong>
+                                <small>
+                                    {{ event.event_date.strftime('%b') }}
+                                </small>
+                            </div>
+
+                            <div class="record-details">
+
+                                <h4>{{ event.event_name }}</h4>
+
+                                <p>
+                                    {{ event.location or 'Location to be announced' }}
+                                </p>
+
+                                <small>
+                                    {{ event.event_date.strftime('%d %B %Y') }}
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="student-empty-state">
+                    <div>EV</div>
+                    <h3>No Upcoming Events</h3>
+                    <p>New campus events will appear here.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
 
 
     </div>

@@ -20,6 +20,7 @@ from models.user import User
 from models.attendance import Attendance
 from models.timetable import Timetable
 from models.booking import Booking
+from models.event import CampusEvent
 
 
 student = Blueprint("student", __name__)
@@ -161,6 +162,19 @@ def dashboard():
         )
     ).scalar() or 0
 
+    # Upcoming campus events
+    upcoming_events = db.session.execute(
+        db.select(CampusEvent)
+        .where(CampusEvent.event_date >= today)
+        .order_by(CampusEvent.event_date.asc())
+        .limit(5)
+    ).scalars().all()
+
+    total_upcoming_events = db.session.execute(
+        db.select(func.count(CampusEvent.event_id))
+        .where(CampusEvent.event_date >= today)
+    ).scalar() or 0
+
     return render_template(
         "student_dashboard.html",
         student=record,
@@ -176,6 +190,8 @@ def dashboard():
         total_bookings=total_bookings,
         pending_bookings=pending_bookings,
         approved_bookings=approved_bookings,
+        upcoming_events=upcoming_events,
+        total_upcoming_events=total_upcoming_events,
         today=today
     )
 

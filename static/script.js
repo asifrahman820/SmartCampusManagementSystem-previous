@@ -47,7 +47,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
-    // 3. Set minimum date for future booking forms
+    // 3. Set minimum date for future booking and event forms
     const today = new Date();
 
     const year = today.getFullYear();
@@ -57,7 +57,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const currentDate = `${year}-${month}-${day}`;
 
     const futureDateInputs = document.querySelectorAll(
-        'input[name="booking_date"]'
+        'input[name="booking_date"], input[name="event_date"]'
     );
 
     futureDateInputs.forEach(function (input) {

@@ -1,0 +1,282 @@
+
+{% extends "base.html" %}
+
+{% block title %}Campus Events | Smart Campus{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+
+<section class="page-banner">
+
+    <div>
+        <span class="section-tag">CAMPUS ACTIVITIES</span>
+        <h1>Campus Events</h1>
+        <p>Discover university activities, events and upcoming campus programmes.</p>
+    </div>
+
+    <div class="page-banner-icon">
+        CAMPUS EVENTS
+    </div>
+
+</section>
+
+
+<!-- STAFF EVENT FORM -->
+
+{% if session.get('role') == 'staff' %}
+
+<section class="event-form-section">
+
+    <div class="event-form-heading">
+
+        <div>
+            <span class="section-tag">EVENT MANAGEMENT</span>
+
+            <h2>
+                {% if edit_mode|default(false) %}
+                    Edit Campus Event
+                {% else %}
+                    Create Campus Event
+                {% endif %}
+            </h2>
+
+            <p>
+                {% if edit_mode|default(false) %}
+                    Update the selected campus event details.
+                {% else %}
+                    Add a new event for students and university staff.
+                {% endif %}
+            </p>
+        </div>
+
+        {% if edit_mode|default(false) %}
+
+        <a href="{{ url_for('event.list_events') }}"
+           class="event-cancel-link">
+            Cancel Editing
+        </a>
+
+        {% endif %}
+
+    </div>
+
+
+    <form method="POST"
+          action="{% if edit_mode|default(false) %}{{ url_for('event.edit_event', event_id=edit_event.event_id) }}{% else %}{{ url_for('event.add_event') }}{% endif %}"
+          class="event-form">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <div class="event-form-grid">
+
+            <div class="form-group">
+
+                <label for="event_name">Event Name</label>
+
+                <input type="text"
+                       id="event_name"
+                       name="event_name"
+                       value="{{ edit_event.event_name if edit_mode|default(false) else '' }}"
+                       maxlength="150"
+                       placeholder="Enter event name"
+                       required>
+
+            </div>
+
+
+            <div class="form-group">
+
+                <label for="event_date">Event Date</label>
+
+                <input type="date"
+                       id="event_date"
+                       name="event_date"
+                       value="{{ edit_event.event_date.isoformat() if edit_mode|default(false) else '' }}"
+                       min="{{ today|default('') }}"
+                       required>
+
+            </div>
+
+
+            <div class="form-group event-location-group">
+
+                <label for="location">Event Location</label>
+
+                <input type="text"
+                       id="location"
+                       name="location"
+                       value="{{ edit_event.location or '' if edit_mode|default(false) else '' }}"
+                       maxlength="100"
+                       placeholder="Enter event location">
+
+            </div>
+
+
+            <div class="form-group event-description-group">
+
+                <label for="description">Event Description</label>
+
+                <textarea id="description"
+                          name="description"
+                          rows="4"
+                          placeholder="Provide information about the event...">{{ edit_event.description or '' if edit_mode|default(false) else '' }}</textarea>
+
+            </div>
+
+        </div>
+
+
+        <button type="submit" class="event-submit-button">
+
+            {% if edit_mode|default(false) %}
+                Update Event
+            {% else %}
+                Create Event
+            {% endif %}
+
+        </button>
+
+    </form>
+
+</section>
+
+{% endif %}
+
+
+<!-- EVENT RECORDS -->
+
+<section class="event-records-section">
+
+    <div class="event-records-heading">
+
+        <div>
+            <span class="section-tag">EVENT DIRECTORY</span>
+            <h2>Available Campus Events</h2>
+            <p>Explore the events organised by your university.</p>
+        </div>
+
+        <div class="records-count">
+            {{ events|length }} Events
+        </div>
+
+    </div>
+
+
+    <!-- EVENT CARDS -->
+
+    <div class="event-grid">
+
+        {% for event in events %}
+
+        <article class="event-card">
+
+            <div class="event-card-top">
+
+                <div class="event-date-label">
+                    {{ event.event_date.strftime('%d') }}
+                    <span>{{ event.event_date.strftime('%b %Y') }}</span>
+                </div>
+
+                <span class="event-category-label">
+                    CAMPUS EVENT
+                </span>
+
+            </div>
+
+
+            <div class="event-card-content">
+
+                <h3>{{ event.event_name }}</h3>
+
+                <p class="event-description">
+                    {{ event.description or 'No description available.' }}
+                </p>
+
+
+                <div class="event-information">
+
+                    <div class="event-information-item">
+
+                        <span class="event-information-label">
+                            EVENT DATE
+                        </span>
+
+                        <strong>
+                            {{ event.event_date.strftime('%d %B %Y') }}
+                        </strong>
+
+                    </div>
+
+
+                    <div class="event-information-item">
+
+                        <span class="event-information-label">
+                            LOCATION
+                        </span>
+
+                        <strong>
+                            {{ event.location or 'Not specified' }}
+                        </strong>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            {% if session.get('role') == 'staff' %}
+
+            <div class="event-card-actions">
+
+                <a href="{{ url_for('event.edit_event', event_id=event.event_id) }}"
+                   class="event-edit-button">
+                    Edit Event
+                </a>
+
+                <form method="POST"
+                      action="{{ url_for('event.delete_event', event_id=event.event_id) }}"
+                      onsubmit="return confirm('Are you sure you want to delete this event?');">
+
+                    <input type="hidden"
+                           name="csrf_token"
+                           value="{{ csrf_token() }}">
+
+                    <button type="submit" class="event-delete-button">
+                        Delete Event
+                    </button>
+
+                </form>
+
+            </div>
+
+            {% endif %}
+
+        </article>
+
+
+        {% else %}
+
+        <div class="event-empty-state">
+
+            <div class="event-empty-icon">01</div>
+
+            <h3>No Campus Events Available</h3>
+
+            <p>
+                There are currently no campus events to display.
+                Please check again later.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+{% endblock %}

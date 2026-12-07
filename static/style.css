@@ -3792,6 +3792,412 @@ input {
 
 }
 
+/* =========================================
+   CAMPUS EVENTS MANAGEMENT
+========================================= */
+
+.event-form-section,
+.event-records-section {
+    width: 90%;
+    max-width: 1250px;
+    margin: 35px auto;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #eeeae2;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(23,75,55,0.05);
+}
+
+/* EVENT FORM HEADING */
+
+.event-form-heading,
+.event-records-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.event-form-heading h2,
+.event-records-heading h2 {
+    margin: 9px 0;
+    color: #174b37;
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+}
+
+.event-form-heading p,
+.event-records-heading p {
+    margin: 0;
+    color: #777f79;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* EVENT FORM */
+
+.event-form {
+    margin-top: 28px;
+}
+
+.event-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.event-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.event-form .form-group label {
+    color: #294b3c;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.event-form input,
+.event-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1px solid #deded6;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #333333;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+.event-form input {
+    min-height: 46px;
+}
+
+.event-form textarea {
+    min-height: 110px;
+    resize: vertical;
+    line-height: 1.6;
+}
+
+.event-form input:focus,
+.event-form textarea:focus {
+    border-color: #174b37;
+    box-shadow: 0 0 0 3px rgba(23,75,55,0.1);
+}
+
+.event-description-group {
+    grid-column: 1 / -1;
+}
+
+/* EVENT BUTTONS */
+
+.event-submit-button {
+    margin-top: 24px;
+    padding: 13px 25px;
+    background: #174b37;
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.event-submit-button:hover {
+    background: #e9a45b;
+    color: #174b37;
+    transform: translateY(-2px);
+}
+
+.event-cancel-link {
+    padding: 10px 15px;
+    background: #f8ead9;
+    border-radius: 6px;
+    color: #925d25;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.event-cancel-link:hover {
+    background: #e9a45b;
+    color: #174b37;
+}
+
+/* EVENT RECORDS */
+
+.event-records-heading {
+    margin-bottom: 28px;
+}
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+
+/* EVENT CARD */
+
+.event-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #ffffff;
+    border: 1px solid #eaece7;
+    border-radius: 10px;
+    overflow: hidden;
+    transition: 0.3s ease;
+}
+
+.event-card:hover {
+    border-color: #d9b17f;
+    box-shadow: 0 9px 25px rgba(23,75,55,0.09);
+    transform: translateY(-4px);
+}
+
+.event-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 20px;
+    background: #f7f2e9;
+    border-bottom: 1px solid #eee4d5;
+}
+
+.event-date-label {
+    display: flex;
+    flex-direction: column;
+    color: #174b37;
+    font-family: 'Outfit', sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+}
+
+.event-date-label span {
+    margin-top: 2px;
+    color: #927044;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.event-category-label {
+    padding: 7px 10px;
+    background: #174b37;
+    border-radius: 5px;
+    color: #ffffff;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+.event-card-content {
+    flex: 1;
+    padding: 22px;
+}
+
+.event-card-content h3 {
+    margin: 0 0 12px;
+    color: #174b37;
+    font-family: 'Outfit', sans-serif;
+    font-size: 19px;
+    overflow-wrap: anywhere;
+}
+
+.event-description {
+    min-height: 55px;
+    margin: 0;
+    color: #737b75;
+    font-size: 13px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.event-information {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 22px;
+    padding-top: 17px;
+    border-top: 1px solid #eeeeea;
+}
+
+.event-information-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.event-information-label {
+    color: #929a94;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+.event-information-item strong {
+    color: #174b37;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+/* EVENT ACTIONS */
+
+.event-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    padding: 15px 20px;
+    border-top: 1px solid #eeeeea;
+}
+
+.event-card-actions form {
+    margin: 0;
+}
+
+.event-edit-button,
+.event-delete-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 9px 13px;
+    border: none;
+    border-radius: 5px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.event-edit-button {
+    background: #174b37;
+    color: #ffffff;
+}
+
+.event-edit-button:hover {
+    background: #236448;
+}
+
+.event-delete-button {
+    background: #f9e5e1;
+    color: #ad4034;
+}
+
+.event-delete-button:hover {
+    background: #ad4034;
+    color: #ffffff;
+}
+
+/* EMPTY EVENTS */
+
+.event-empty-state {
+    grid-column: 1 / -1;
+    padding: 55px 20px;
+    background: #faf8f4;
+    border: 1px dashed #d9d5ca;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.event-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 15px;
+    background: #174b37;
+    border-radius: 50%;
+    color: #ffffff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+}
+
+.event-empty-state h3 {
+    margin: 0 0 10px;
+    color: #174b37;
+    font-family: 'Outfit', sans-serif;
+    font-size: 20px;
+}
+
+.event-empty-state p {
+    margin: 0;
+    color: #858b86;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1000px) {
+
+    .event-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    .event-form-section,
+    .event-records-section {
+        width: 94%;
+        padding: 22px;
+    }
+
+    .event-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .event-description-group {
+        grid-column: auto;
+    }
+
+    .event-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .event-records-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .event-form-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+}
+
+@media (max-width: 500px) {
+
+    .event-form-section,
+    .event-records-section {
+        padding: 18px;
+        margin: 22px auto;
+    }
+
+    .event-card-actions {
+        flex-direction: column;
+    }
+
+    .event-card-actions form,
+    .event-edit-button,
+    .event-delete-button {
+        width: 100%;
+    }
+
+}
+
 /* STUDENT MANAGEMENT PAGE */
 
 .students-management-page {
