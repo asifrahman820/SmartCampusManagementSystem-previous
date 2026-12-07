@@ -47,6 +47,58 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 
+    // 3. Set minimum date for future booking and event forms
+    const today = new Date();
+
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    const currentDate = `${year}-${month}-${day}`;
+
+    const futureDateInputs = document.querySelectorAll(
+        'input[name="booking_date"], input[name="event_date"]'
+    );
+
+    futureDateInputs.forEach(function (input) {
+        input.min = currentDate;
+    });
+
+
+    // 4. Validate booking time
+    const bookingForms = document.querySelectorAll(
+        'form[action*="bookings/add"]'
+    );
+
+    bookingForms.forEach(function (form) {
+
+        form.addEventListener("submit", function (event) {
+
+            const start = form.querySelector(
+                'input[name="start_time"]'
+            );
+
+            const end = form.querySelector(
+                'input[name="end_time"]'
+            );
+
+            if (start && end && start.value && end.value) {
+
+                if (end.value <= start.value) {
+                    event.preventDefault();
+
+                    alert(
+                        "End time must be later than start time."
+                    );
+                }
+
+            }
+
+        });
+
+    });
+
+
     // 5. Validate timetable time
     const timetableForms = document.querySelectorAll(
         'form[action*="timetable/add"]'

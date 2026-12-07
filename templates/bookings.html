@@ -1,0 +1,319 @@
+
+{% extends "base.html" %}
+
+{% block title %}Room Booking | Smart Campus{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+
+<section class="page-banner">
+
+    <div>
+        <span class="section-tag">CAMPUS FACILITIES</span>
+        <h1>Room Booking Management</h1>
+        <p>Request rooms and manage your university booking activities.</p>
+    </div>
+
+    <div class="page-banner-icon">
+        ROOM BOOKINGS
+    </div>
+
+</section>
+
+
+<!-- STUDENT BOOKING FORM -->
+
+{% if session.get('role') == 'student' %}
+
+<section class="booking-form-section">
+
+    <div class="booking-form-heading">
+
+        <span class="section-tag">NEW BOOKING REQUEST</span>
+
+        <h2>Request a Room</h2>
+
+        <p>
+            Complete the form below to request a university room.
+        </p>
+
+    </div>
+
+    <form method="POST"
+          action="{{ url_for('booking.add_booking') }}"
+          class="booking-form">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <div class="booking-form-grid">
+
+            <div class="form-group">
+
+                <label for="room_number">Room Number</label>
+
+                <input type="text"
+                       id="room_number"
+                       name="room_number"
+                       placeholder="e.g. Room 101"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="booking_date">Booking Date</label>
+
+                <input type="date"
+                       id="booking_date"
+                       name="booking_date"
+                       min="{{ today }}"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="start_time">Start Time</label>
+
+                <input type="time"
+                       id="start_time"
+                       name="start_time"
+                       required>
+
+            </div>
+
+            <div class="form-group">
+
+                <label for="end_time">End Time</label>
+
+                <input type="time"
+                       id="end_time"
+                       name="end_time"
+                       required>
+
+            </div>
+
+        </div>
+
+        <button type="submit" class="btn-primary booking-submit">
+            Submit Booking
+            <span>→</span>
+        </button>
+
+    </form>
+
+</section>
+
+{% endif %}
+
+
+<!-- STAFF INFORMATION -->
+
+{% if session.get('role') == 'staff' %}
+
+<section class="booking-staff-message">
+
+    <div class="booking-message-icon">
+        01
+    </div>
+
+    <div>
+        <h3>Booking Administration</h3>
+
+        <p>
+            Review student room requests and approve or reject
+            bookings using the management controls below.
+        </p>
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- BOOKING RECORDS -->
+
+<section class="booking-records-section">
+
+    <div class="records-heading">
+
+        <div>
+
+            <span class="section-tag">BOOKING OVERVIEW</span>
+
+            <h2>Booking Records</h2>
+
+            <p>
+                View booking dates, room details and request status.
+            </p>
+
+        </div>
+
+        <div class="records-count">
+            {{ records|length }} Records
+        </div>
+
+    </div>
+
+
+    <!-- BOOKING TABLE -->
+
+    <div class="table-container">
+
+        <table class="booking-table">
+
+            <thead>
+
+                <tr>
+                    <th>Booking ID</th>
+                    <th>Student</th>
+                    <th>Room</th>
+                    <th>Date</th>
+                    <th>Start Time</th>
+                    <th>End Time</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for record in records %}
+
+                <tr>
+
+                    <td>
+                        <span class="booking-id">
+                            #{{ record.booking_id }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <strong>{{ record.student.full_name }}</strong>
+                    </td>
+
+                    <td>
+                        <span class="room-label">
+                            {{ record.room_number }}
+                        </span>
+                    </td>
+
+                    <td>{{ record.booking_date }}</td>
+
+                    <td>
+                        {{ record.start_time.strftime('%H:%M') }}
+                    </td>
+
+                    <td>
+                        {{ record.end_time.strftime('%H:%M') }}
+                    </td>
+
+                    <td>
+                        <span class="booking-status status-{{ record.status|lower }}">
+                            {{ record.status }}
+                        </span>
+                    </td>
+
+                    <td class="booking-actions">
+
+                        <!-- STAFF ACTIONS -->
+
+                        {% if session.get('role') == 'staff' %}
+
+                        <form method="POST"
+                              action="{{ url_for('booking.update_booking', booking_id=record.booking_id) }}">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="{{ csrf_token() }}">
+
+                            <select name="status"
+                                    aria-label="Booking status">
+
+                                <option value="Pending"
+                                    {% if record.status == 'Pending' %}selected{% endif %}>
+                                    Pending
+                                </option>
+
+                                <option value="Approved"
+                                    {% if record.status == 'Approved' %}selected{% endif %}>
+                                    Approved
+                                </option>
+
+                                <option value="Rejected"
+                                    {% if record.status == 'Rejected' %}selected{% endif %}>
+                                    Rejected
+                                </option>
+
+                            </select>
+
+                            <button type="submit" class="btn-update">
+                                Update
+                            </button>
+
+                        </form>
+
+                        {% endif %}
+
+
+                        <!-- DELETE ACTION -->
+
+                        {% if session.get('role') == 'staff'
+                              or (session.get('role') == 'student'
+                                  and record.status in ['Pending', 'Rejected']) %}
+
+                        <form method="POST"
+                              action="{{ url_for('booking.delete_booking', booking_id=record.booking_id) }}"
+                              onsubmit="return confirm('Are you sure you want to delete this booking?');">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="{{ csrf_token() }}">
+
+                            <button type="submit" class="btn-delete">
+                                Delete
+                            </button>
+
+                        </form>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="8" class="empty-records">
+
+                        <div class="empty-state">
+
+                            <h3>No Booking Records</h3>
+
+                            <p>
+                                No room booking requests are currently available.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

@@ -123,6 +123,31 @@
         </div>
 
 
+        <div class="student-stat-card">
+
+            <div class="student-stat-icon green-icon">RB</div>
+
+            <div>
+                <span>Room Bookings</span>
+                <h3>{{ total_bookings }}</h3>
+                <small>{{ pending_bookings }} pending requests</small>
+            </div>
+
+        </div>
+
+
+        <div class="student-stat-card">
+
+            <div class="student-stat-icon orange-icon">EV</div>
+
+            <div>
+                <span>Upcoming Events</span>
+                <h3>{{ total_upcoming_events }}</h3>
+                <small>Available campus events</small>
+            </div>
+
+        </div>
+
     </div>
 
 
@@ -193,7 +218,7 @@
     </div>
 
 
-    <!-- TIMETABLE -->
+    <!-- TIMETABLE AND BOOKINGS -->
 
     <div class="student-two-column">
 
@@ -270,6 +295,253 @@
         </div>
 
 
+        <!-- ROOM BOOKINGS -->
+
+        <div class="student-content-card">
+
+            <div class="student-card-heading">
+
+                <div>
+                    <span class="student-section-tag">CAMPUS FACILITIES</span>
+                    <h2>My Room Bookings</h2>
+                </div>
+
+                <a href="{{ url_for('booking.list_bookings') }}">
+                    View All →
+                </a>
+
+            </div>
+
+
+            <div class="student-booking-summary">
+
+                <div>
+                    <span>Total Bookings</span>
+                    <strong>{{ total_bookings }}</strong>
+                </div>
+
+                <div>
+                    <span>Approved</span>
+                    <strong>{{ approved_bookings }}</strong>
+                </div>
+
+                <div>
+                    <span>Pending</span>
+                    <strong>{{ pending_bookings }}</strong>
+                </div>
+
+            </div>
+
+
+            {% if booking_records %}
+
+                <div class="student-record-list">
+
+                    {% for booking in booking_records %}
+
+                        <div class="student-record-item">
+
+                            <div class="booking-room-icon">
+                                RB
+                            </div>
+
+                            <div class="record-details">
+
+                                <h4>Room {{ booking.room_number }}</h4>
+
+                                <p>
+                                    {{ booking.booking_date.strftime('%d %b %Y') }}
+                                </p>
+
+                                <small>
+                                    {{ booking.start_time.strftime('%H:%M') }}
+                                    -
+                                    {{ booking.end_time.strftime('%H:%M') }}
+                                </small>
+
+                            </div>
+
+                            <span class="student-status status-{{ booking.status|lower }}">
+                                {{ booking.status }}
+                            </span>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="student-empty-state">
+                    <div>RB</div>
+                    <h3>No Room Bookings</h3>
+                    <p>Your room booking requests will appear here.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- EVENTS AND COMPLAINTS -->
+
+    <div class="student-two-column">
+
+
+        <!-- CAMPUS EVENTS -->
+
+        <div class="student-content-card">
+
+            <div class="student-card-heading">
+
+                <div>
+                    <span class="student-section-tag">CAMPUS ACTIVITIES</span>
+                    <h2>Upcoming Events</h2>
+                </div>
+
+                <a href="{{ url_for('event.list_events') }}">
+                    View All →
+                </a>
+
+            </div>
+
+
+            {% if upcoming_events %}
+
+                <div class="student-record-list">
+
+                    {% for event in upcoming_events %}
+
+                        <div class="student-record-item">
+
+                            <div class="event-date-box">
+                                <strong>
+                                    {{ event.event_date.strftime('%d') }}
+                                </strong>
+                                <small>
+                                    {{ event.event_date.strftime('%b') }}
+                                </small>
+                            </div>
+
+                            <div class="record-details">
+
+                                <h4>{{ event.event_name }}</h4>
+
+                                <p>
+                                    {{ event.location or 'Location to be announced' }}
+                                </p>
+
+                                <small>
+                                    {{ event.event_date.strftime('%d %B %Y') }}
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="student-empty-state">
+                    <div>EV</div>
+                    <h3>No Upcoming Events</h3>
+                    <p>New campus events will appear here.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
+
+        <!-- COMPLAINTS -->
+
+        <div class="student-content-card">
+
+            <div class="student-card-heading">
+
+                <div>
+                    <span class="student-section-tag">STUDENT SUPPORT</span>
+                    <h2>My Complaints</h2>
+                </div>
+
+                <a href="{{ url_for('complaint.list_complaints') }}">
+                    View All →
+                </a>
+
+            </div>
+
+
+            <div class="student-booking-summary">
+
+                <div>
+                    <span>Total Complaints</span>
+                    <strong>{{ total_complaints }}</strong>
+                </div>
+
+                <div>
+                    <span>Pending</span>
+                    <strong>{{ pending_complaints }}</strong>
+                </div>
+
+                <div>
+                    <span>Resolved</span>
+                    <strong>{{ resolved_complaints }}</strong>
+                </div>
+
+            </div>
+
+
+            {% if complaint_records %}
+
+                <div class="student-record-list">
+
+                    {% for complaint in complaint_records %}
+
+                        <div class="student-record-item">
+
+                            <div class="complaint-icon">
+                                CP
+                            </div>
+
+                            <div class="record-details">
+
+                                <h4>{{ complaint.subject }}</h4>
+
+                                <p>
+                                    Submitted:
+                                    {{ complaint.submitted_at.strftime('%d %b %Y') }}
+                                </p>
+
+                            </div>
+
+                            <span class="student-status status-{{ complaint.status|lower|replace(' ', '-') }}">
+                                {{ complaint.status }}
+                            </span>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="student-empty-state">
+                    <div>CP</div>
+                    <h3>No Complaints</h3>
+                    <p>Your submitted complaints will appear here.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
     </div>
 
 
@@ -292,6 +564,16 @@
 
             <a href="{{ url_for('attendance.list_attendance') }}">
                 Attendance
+                <span>→</span>
+            </a>
+
+            <a href="{{ url_for('booking.list_bookings') }}">
+                Room Booking
+                <span>→</span>
+            </a>
+
+            <a href="{{ url_for('complaint.list_complaints') }}">
+                Student Support
                 <span>→</span>
             </a>
 

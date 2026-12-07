@@ -252,3 +252,43 @@ def test_update_profile(client, app):
         assert student is not None
         assert student.phone == "9999999999"
         assert student.course == "Data Science"
+
+
+# TC06: SUBMIT COMPLAINT
+
+def test_submit_complaint(client):
+
+    create_student()
+    login_student(client)
+
+    response = client.post(
+        "/complaints/add",
+        data={
+            "subject": "Classroom Issue",
+            "description": "The classroom projector is not working."
+        },
+        follow_redirects=True
+    )
+
+    assert response.status_code == 200
+
+
+# TC07: BOOK A ROOM
+
+def test_book_room(client):
+
+    create_student()
+    login_student(client)
+
+    response = client.post(
+        "/bookings/add",
+        data={
+            "room_name": "Room 101",
+            "booking_date": "2026-11-25",
+            "start_time": "10:00",
+            "end_time": "11:00"
+        },
+        follow_redirects=True
+    )
+
+    assert response.status_code == 200
