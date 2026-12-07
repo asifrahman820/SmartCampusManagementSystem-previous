@@ -116,6 +116,25 @@ CREATE TABLE campus_events (
 );
 
 
+-- 8. COMPLAINTS TABLE
+CREATE TABLE complaints (
+    complaint_id INT AUTO_INCREMENT PRIMARY KEY,
+    student_id INT NOT NULL,
+    subject VARCHAR(150) NOT NULL,
+    description TEXT NOT NULL,
+    status ENUM(
+        'Pending',
+        'In Progress',
+        'Resolved'
+    ) DEFAULT 'Pending',
+    submitted_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_complaint_student
+        FOREIGN KEY (student_id)
+        REFERENCES students(student_id)
+        ON DELETE CASCADE
+);
+
+
 -- 9. VERIFY DATABASE TABLES
 SHOW TABLES;
 
@@ -127,4 +146,5 @@ DESCRIBE attendance;
 DESCRIBE timetable;
 DESCRIBE bookings;
 DESCRIBE campus_events;
+DESCRIBE complaints;
 

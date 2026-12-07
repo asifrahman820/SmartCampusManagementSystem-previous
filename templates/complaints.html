@@ -1,0 +1,350 @@
+
+{% extends "base.html" %}
+
+{% block title %}Complaint Management | Smart Campus{% endblock %}
+
+{% block content %}
+
+<!-- PAGE HEADER -->
+
+<section class="page-banner">
+
+    <div>
+        <span class="section-tag">STUDENT SUPPORT SERVICES</span>
+        <h1>Complaint Management</h1>
+        <p>Submit complaints and monitor their progress through the campus system.</p>
+    </div>
+
+    <div class="page-banner-icon">
+        COMPLAINTS
+    </div>
+
+</section>
+
+
+<!-- STUDENT COMPLAINT FORM -->
+
+{% if session.get('role') == 'student' %}
+
+<section class="complaint-form-section">
+
+    <div class="complaint-form-heading">
+
+        <span class="section-tag">STUDENT SUPPORT</span>
+
+        <h2>Submit a Complaint</h2>
+
+        <p>
+            Describe your issue clearly so the university
+            can review and respond to your complaint.
+        </p>
+
+    </div>
+
+    <form method="POST"
+          action="{{ url_for('complaint.add_complaint') }}"
+          class="complaint-form">
+
+        <input type="hidden"
+               name="csrf_token"
+               value="{{ csrf_token() }}">
+
+        <div class="form-group">
+
+            <label for="subject">Complaint Subject</label>
+
+            <input type="text"
+                   id="subject"
+                   name="subject"
+                   maxlength="150"
+                   placeholder="Enter complaint subject"
+                   required>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="description">Complaint Description</label>
+
+            <textarea id="description"
+                      name="description"
+                      rows="5"
+                      placeholder="Describe your complaint in detail..."
+                      required></textarea>
+
+        </div>
+
+        <button type="submit" class="btn-primary complaint-submit">
+            Submit Complaint
+            <span>→</span>
+        </button>
+
+    </form>
+
+</section>
+
+{% endif %}
+
+
+<!-- STAFF INFORMATION -->
+
+{% if session.get('role') == 'staff' %}
+
+<section class="complaint-staff-message">
+
+    <div class="complaint-message-icon">
+        01
+    </div>
+
+    <div>
+
+        <h3>Complaint Administration</h3>
+
+        <p>
+            Review student complaints, update their progress
+            and manage submitted support requests.
+        </p>
+
+    </div>
+
+</section>
+
+{% endif %}
+
+
+<!-- COMPLAINT RECORDS -->
+
+<section class="complaint-records-section">
+
+    <div class="records-heading">
+
+        <div>
+
+            <span class="section-tag">SUPPORT OVERVIEW</span>
+
+            <h2>Complaint Records</h2>
+
+            <p>
+                Review submitted complaints and their current status.
+            </p>
+
+        </div>
+
+        <div class="records-count">
+            {{ records|length }} Records
+        </div>
+
+    </div>
+
+
+    <!-- COMPLAINT TABLE -->
+
+    <div class="table-container">
+
+        <table class="complaint-table">
+
+            <thead>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Student</th>
+                    <th>Subject</th>
+                    <th>Description</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for record in records %}
+
+                <tr>
+
+                    <td>
+                        <span class="complaint-id">
+                            #{{ record.complaint_id }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <strong>
+                            {{ record.student.full_name }}
+                        </strong>
+                    </td>
+
+                    <td>
+                        <span class="complaint-subject">
+                            {{ record.subject }}
+                        </span>
+                    </td>
+
+                    <td>
+                        <div class="complaint-description">
+                            {{ record.description }}
+                        </div>
+                    </td>
+
+                    <td>
+                        {{ record.submitted_at.strftime('%d %b %Y') if record.submitted_at else 'N/A' }}
+                    </td>
+
+                    <td>
+                        <span class="complaint-status status-{{ record.status|lower|replace(' ', '-') }}">
+                            {{ record.status }}
+                        </span>
+                    </td>
+
+                    <!-- ACTIONS -->
+
+                    <td class="complaint-actions">
+
+                        <!-- STAFF STATUS UPDATE -->
+
+                        {% if session.get('role') == 'staff' %}
+
+                        <form method="POST"
+                              action="{{ url_for('complaint.update_complaint', complaint_id=record.complaint_id) }}">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="{{ csrf_token() }}">
+
+                            <select name="status"
+                                    aria-label="Update complaint status">
+
+                                <option value="Pending"
+                                    {% if record.status == 'Pending' %}selected{% endif %}>
+                                    Pending
+                                </option>
+
+                                <option value="In Progress"
+                                    {% if record.status == 'In Progress' %}selected{% endif %}>
+                                    In Progress
+                                </option>
+
+                                <option value="Resolved"
+                                    {% if record.status == 'Resolved' %}selected{% endif %}>
+                                    Resolved
+                                </option>
+
+                            </select>
+
+                            <button type="submit" class="btn-update">
+                                Update
+                            </button>
+
+                        </form>
+
+                        {% endif %}
+
+
+                        <!-- STUDENT EDIT COMPLAINT -->
+
+                        {% if session.get('role') == 'student'
+                              and record.status == 'Pending' %}
+
+                        <details class="complaint-edit-details">
+
+                            <summary class="btn-edit">
+                                Edit Complaint
+                            </summary>
+
+                            <form method="POST"
+                                  action="{{ url_for('complaint.edit_complaint', complaint_id=record.complaint_id) }}"
+                                  class="complaint-edit-form">
+
+                                <input type="hidden"
+                                       name="csrf_token"
+                                       value="{{ csrf_token() }}">
+
+                                <label for="subject-{{ record.complaint_id }}">
+                                    Subject
+                                </label>
+
+                                <input type="text"
+                                       id="subject-{{ record.complaint_id }}"
+                                       name="subject"
+                                       value="{{ record.subject }}"
+                                       maxlength="150"
+                                       required>
+
+                                <label for="description-{{ record.complaint_id }}">
+                                    Description
+                                </label>
+
+                                <textarea id="description-{{ record.complaint_id }}"
+                                          name="description"
+                                          rows="4"
+                                          required>{{ record.description }}</textarea>
+
+                                <button type="submit" class="btn-update">
+                                    Save Changes
+                                </button>
+
+                            </form>
+
+                        </details>
+
+                        {% endif %}
+
+
+                        <!-- DELETE COMPLAINT -->
+
+                        {% if session.get('role') == 'staff'
+                              or (session.get('role') == 'student'
+                                  and record.status == 'Pending') %}
+
+                        <form method="POST"
+                              action="{{ url_for('complaint.delete_complaint', complaint_id=record.complaint_id) }}"
+                              onsubmit="return confirm('Are you sure you want to delete this complaint?');">
+
+                            <input type="hidden"
+                                   name="csrf_token"
+                                   value="{{ csrf_token() }}">
+
+                            <button type="submit" class="btn-delete">
+                                Delete
+                            </button>
+
+                        </form>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="7" class="empty-records">
+
+                        <div class="empty-state">
+
+                            <h3>No Complaints Found</h3>
+
+                            <p>
+                                There are currently no complaint records available.
+                            </p>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+{% endblock %}

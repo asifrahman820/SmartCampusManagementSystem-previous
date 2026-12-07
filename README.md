@@ -1,6 +1,6 @@
 # Smart Campus Management System
 
-A Flask and MySQL application for student and staff accounts, attendance, timetables, room bookings, and events.
+A Flask and MySQL application for student and staff accounts, attendance, timetables, room bookings, events and complaints.
 
 ## Setup
 

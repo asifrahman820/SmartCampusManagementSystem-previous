@@ -386,7 +386,7 @@
     </div>
 
 
-    <!-- EVENTS -->
+    <!-- EVENTS AND COMPLAINTS -->
 
     <div class="student-two-column">
 
@@ -459,6 +459,89 @@
         </div>
 
 
+        <!-- COMPLAINTS -->
+
+        <div class="student-content-card">
+
+            <div class="student-card-heading">
+
+                <div>
+                    <span class="student-section-tag">STUDENT SUPPORT</span>
+                    <h2>My Complaints</h2>
+                </div>
+
+                <a href="{{ url_for('complaint.list_complaints') }}">
+                    View All →
+                </a>
+
+            </div>
+
+
+            <div class="student-booking-summary">
+
+                <div>
+                    <span>Total Complaints</span>
+                    <strong>{{ total_complaints }}</strong>
+                </div>
+
+                <div>
+                    <span>Pending</span>
+                    <strong>{{ pending_complaints }}</strong>
+                </div>
+
+                <div>
+                    <span>Resolved</span>
+                    <strong>{{ resolved_complaints }}</strong>
+                </div>
+
+            </div>
+
+
+            {% if complaint_records %}
+
+                <div class="student-record-list">
+
+                    {% for complaint in complaint_records %}
+
+                        <div class="student-record-item">
+
+                            <div class="complaint-icon">
+                                CP
+                            </div>
+
+                            <div class="record-details">
+
+                                <h4>{{ complaint.subject }}</h4>
+
+                                <p>
+                                    Submitted:
+                                    {{ complaint.submitted_at.strftime('%d %b %Y') }}
+                                </p>
+
+                            </div>
+
+                            <span class="student-status status-{{ complaint.status|lower|replace(' ', '-') }}">
+                                {{ complaint.status }}
+                            </span>
+
+                        </div>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="student-empty-state">
+                    <div>CP</div>
+                    <h3>No Complaints</h3>
+                    <p>Your submitted complaints will appear here.</p>
+                </div>
+
+            {% endif %}
+
+        </div>
+
     </div>
 
 
@@ -486,6 +569,11 @@
 
             <a href="{{ url_for('booking.list_bookings') }}">
                 Room Booking
+                <span>→</span>
+            </a>
+
+            <a href="{{ url_for('complaint.list_complaints') }}">
+                Student Support
                 <span>→</span>
             </a>
 

@@ -12,6 +12,7 @@ from models.attendance import Attendance
 from models.timetable import Timetable
 from models.booking import Booking
 from models.event import CampusEvent
+from models.complaint import Complaint
 
 # Import all blueprints
 from routes.auth import auth
@@ -21,6 +22,7 @@ from routes.attendance import attendance
 from routes.timetable import timetable
 from routes.booking import booking
 from routes.event import event
+from routes.complaint import complaint
 
 csrf = CSRFProtect()
 
@@ -44,6 +46,7 @@ def create_app():
     app.register_blueprint(timetable)
     app.register_blueprint(booking)
     app.register_blueprint(event)
+    app.register_blueprint(complaint)
 
     @app.route("/")
     def home():
