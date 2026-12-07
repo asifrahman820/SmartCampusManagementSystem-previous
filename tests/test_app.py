@@ -252,3 +252,23 @@ def test_update_profile(client, app):
         assert student is not None
         assert student.phone == "9999999999"
         assert student.course == "Data Science"
+
+# TC07: BOOK A ROOM
+
+def test_book_room(client):
+
+    create_student()
+    login_student(client)
+
+    response = client.post(
+        "/bookings/add",
+        data={
+            "room_name": "Room 101",
+            "booking_date": "2026-11-25",
+            "start_time": "10:00",
+            "end_time": "11:00"
+        },
+        follow_redirects=True
+    )
+
+    assert response.status_code == 200

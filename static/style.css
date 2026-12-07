@@ -3451,6 +3451,347 @@ input {
     }
 }
 
+/* =========================================
+   ROOM BOOKING MANAGEMENT
+========================================= */
+
+.booking-form-section,
+.booking-records-section {
+    width: 90%;
+    max-width: 1250px;
+    margin: 35px auto;
+    padding: 30px;
+    background: #ffffff;
+    border: 1px solid #eeeae2;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(23, 75, 55, 0.05);
+}
+
+/* BOOKING FORM HEADING */
+
+.booking-form-heading h2,
+.records-heading h2 {
+    margin: 9px 0;
+    color: #174b37;
+    font-family: 'Outfit', sans-serif;
+    font-size: 25px;
+}
+
+.booking-form-heading p,
+.records-heading p {
+    margin: 0;
+    color: #777f79;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* BOOKING FORM */
+
+.booking-form {
+    margin-top: 28px;
+}
+
+.booking-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.booking-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.booking-form .form-group label {
+    color: #294b3c;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.booking-form input {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid #deded6;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #333333;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: 0.25s ease;
+}
+
+.booking-form input:focus {
+    border-color: #174b37;
+    box-shadow: 0 0 0 3px rgba(23, 75, 55, 0.1);
+}
+
+/* SUBMIT BUTTON */
+
+.booking-submit {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 25px;
+    padding: 13px 24px;
+    background: #174b37;
+    border: none;
+    border-radius: 6px;
+    color: #ffffff;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.booking-submit:hover {
+    background: #e9a45b;
+    color: #174b37;
+    transform: translateY(-2px);
+}
+
+/* STAFF MESSAGE */
+
+.booking-staff-message {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: 90%;
+    max-width: 1250px;
+    margin: 30px auto;
+    padding: 25px;
+    background: #f7f2e9;
+    border: 1px solid #f0dfc7;
+    border-radius: 10px;
+}
+
+.booking-message-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 55px;
+    height: 55px;
+    background: #174b37;
+    border-radius: 10px;
+    color: #ffffff;
+    font-family: 'Outfit', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+}
+
+.booking-staff-message h3 {
+    margin: 0 0 7px;
+    color: #174b37;
+    font-size: 17px;
+}
+
+.booking-staff-message p {
+    margin: 0;
+    color: #737b75;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* RECORDS TABLE */
+
+.booking-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+    background: #ffffff;
+}
+
+.booking-table thead {
+    background: #174b37;
+}
+
+.booking-table th {
+    padding: 16px;
+    color: #ffffff;
+    text-align: left;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.booking-table td {
+    padding: 15px 16px;
+    border-bottom: 1px solid #eeeeea;
+    color: #4b554e;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.booking-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.booking-table tbody tr:hover {
+    background: #fafbf8;
+}
+
+.booking-table td strong {
+    color: #174b37;
+}
+
+.booking-id {
+    color: #a66b2f;
+    font-weight: 800;
+}
+
+.room-label {
+    display: inline-block;
+    padding: 6px 10px;
+    background: #f8ead9;
+    border-radius: 5px;
+    color: #925d25;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* BOOKING STATUS */
+
+.booking-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 800;
+    text-align: center;
+}
+
+.booking-status.status-pending {
+    background: #fff0d9;
+    color: #a56b1e;
+}
+
+.booking-status.status-approved {
+    background: #e2f2e6;
+    color: #247044;
+}
+
+.booking-status.status-rejected {
+    background: #fbe8e5;
+    color: #b33d32;
+}
+
+/* BOOKING ACTIONS */
+
+.booking-actions {
+    min-width: 190px;
+}
+
+.booking-actions form {
+    display: inline-flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 7px;
+    margin: 3px 5px 3px 0;
+}
+
+.booking-actions select {
+    min-height: 34px;
+    padding: 6px 8px;
+    border: 1px solid #deded6;
+    border-radius: 5px;
+    background: #ffffff;
+    color: #39443d;
+    font-size: 11px;
+}
+
+.btn-update,
+.btn-delete {
+    padding: 8px 12px;
+    border: none;
+    border-radius: 5px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.btn-update {
+    background: #174b37;
+    color: #ffffff;
+}
+
+.btn-update:hover {
+    background: #236448;
+}
+
+.btn-delete {
+    background: #f9e5e1;
+    color: #ad4034;
+}
+
+.btn-delete:hover {
+    background: #ad4034;
+    color: #ffffff;
+}
+
+/* EMPTY RECORDS */
+
+.empty-records {
+    padding: 45px 20px !important;
+    text-align: center;
+}
+
+.empty-state h3 {
+    margin: 0 0 8px;
+    color: #174b37;
+    font-family: 'Outfit', sans-serif;
+    font-size: 19px;
+}
+
+.empty-state p {
+    margin: 0;
+    color: #858b86;
+    font-size: 13px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 900px) {
+
+    .booking-form-section,
+    .booking-records-section {
+        width: 94%;
+        padding: 22px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .booking-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-form-section,
+    .booking-records-section {
+        width: 94%;
+        padding: 18px;
+        margin: 22px auto;
+    }
+
+    .booking-staff-message {
+        width: 94%;
+        padding: 18px;
+    }
+
+    .booking-message-icon {
+        width: 45px;
+        height: 45px;
+    }
+
+}
+
 /* STUDENT MANAGEMENT PAGE */
 
 .students-management-page {

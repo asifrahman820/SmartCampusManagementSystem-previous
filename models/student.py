@@ -35,5 +35,11 @@ class Student(db.Model):
         cascade="all, delete-orphan"
     )
 
+    bookings = db.relationship(
+        "Booking",
+        back_populates="student",
+        cascade="all, delete-orphan"
+    )
+
     def __repr__(self):
         return f"<Student {self.full_name}>"

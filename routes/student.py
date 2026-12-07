@@ -19,6 +19,7 @@ from models.student import Student
 from models.user import User
 from models.attendance import Attendance
 from models.timetable import Timetable
+from models.booking import Booking
 
 
 student = Blueprint("student", __name__)
@@ -131,6 +132,35 @@ def dashboard():
         total_classes_today_query
     ).scalar() or 0
 
+    # Room bookings
+    booking_records = db.session.execute(
+        db.select(Booking)
+        .where(Booking.student_id == student_id)
+        .order_by(Booking.booking_date.desc())
+        .limit(5)
+    ).scalars().all()
+
+    total_bookings = db.session.execute(
+        db.select(func.count(Booking.booking_id))
+        .where(Booking.student_id == student_id)
+    ).scalar() or 0
+
+    pending_bookings = db.session.execute(
+        db.select(func.count(Booking.booking_id))
+        .where(
+            Booking.student_id == student_id,
+            Booking.status == "Pending"
+        )
+    ).scalar() or 0
+
+    approved_bookings = db.session.execute(
+        db.select(func.count(Booking.booking_id))
+        .where(
+            Booking.student_id == student_id,
+            Booking.status == "Approved"
+        )
+    ).scalar() or 0
+
     return render_template(
         "student_dashboard.html",
         student=record,
@@ -142,6 +172,10 @@ def dashboard():
         attendance_percentage=attendance_percentage,
         timetable_records=timetable_records,
         total_classes_today=total_classes_today,
+        booking_records=booking_records,
+        total_bookings=total_bookings,
+        pending_bookings=pending_bookings,
+        approved_bookings=approved_bookings,
         today=today
     )
 
