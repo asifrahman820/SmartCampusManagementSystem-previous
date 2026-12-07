@@ -1,0 +1,239 @@
+
+{% extends "base.html" %}
+
+{% block title %}Smart Campus | University Services{% endblock %}
+
+{% block content %}
+
+<!-- HERO SECTION -->
+
+<section class="hero-section">
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+        <span class="hero-tag">
+            SMART CAMPUS MANAGEMENT SYSTEM
+        </span>
+
+        <h1>
+            Your Campus.<br>
+            Your Community.<br>
+            <span>One Digital Platform.</span>
+        </h1>
+
+        <p>
+            Access university services, manage your academic
+            activities and stay connected with your campus
+            through one convenient platform.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="{{ url_for('auth.login') }}"
+               class="btn-primary">
+                Get Started
+                <span>&rarr;</span>
+            </a>
+
+            <a href="{{ url_for('auth.register') }}"
+               class="btn-outline">
+                Create Student Account
+            </a>
+
+        </div>
+
+        <div class="hero-note">
+            A simpler way to manage your university experience.
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- INTRODUCTION -->
+
+<section class="intro-section">
+
+    <div class="section-heading">
+
+        <span class="section-tag">WELCOME TO SMART CAMPUS</span>
+
+        <h2>
+            Everything You Need,<br>
+            <span>All in One Place.</span>
+        </h2>
+
+        <p>
+            Smart Campus brings essential university services
+            together to make everyday campus activities easier,
+            more organised and accessible.
+        </p>
+
+    </div>
+
+    <div class="intro-image">
+
+        <img
+            src="https://images.unsplash.com/photo-1562774053-701939374585?w=1200"
+            alt="University campus building">
+
+        <div class="image-caption">
+            <span>01</span>
+            A Connected Campus Experience
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- SERVICES GRID -->
+
+<section class="services-section">
+
+    <div class="section-heading">
+
+        <span class="section-tag">OUR SERVICES</span>
+
+        <h2>
+            Campus Services Designed<br>
+            <span>For Students.</span>
+        </h2>
+
+        <p>
+            Find and manage important university services
+            from one central location.
+        </p>
+
+    </div>
+
+    <div class="services-grid">
+
+        <div class="service-card">
+
+            <div class="service-number">01</div>
+
+            <div class="service-icon">01</div>
+
+            <h3>Student Dashboard</h3>
+
+            <p>
+                Access your personal dashboard and view
+                important academic information.
+            </p>
+
+            <a href="{{ url_for('auth.login') }}">
+                Explore Dashboard →
+            </a>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="service-number">02</div>
+
+            <div class="service-icon">02</div>
+
+            <h3>Attendance</h3>
+
+            <p>
+                Keep track of attendance records and
+                monitor your attendance information.
+            </p>
+
+            <a href="{{ url_for('auth.login') }}">
+                View Attendance →
+            </a>
+
+        </div>
+
+
+        <div class="service-card">
+
+            <div class="service-number">03</div>
+
+            <div class="service-icon">03</div>
+
+            <h3>Timetable</h3>
+
+            <p>
+                View your class schedules, subjects,
+                timings and room information.
+            </p>
+
+            <a href="{{ url_for('auth.login') }}">
+                View Timetable →
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- CAMPUS IMAGE SECTION -->
+
+<section class="campus-section">
+
+    <div class="campus-image">
+
+        <img
+            src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1200"
+            alt="University students walking across campus">
+
+    </div>
+
+    <div class="campus-content">
+
+        <span class="section-tag">THE CAMPUS EXPERIENCE</span>
+
+        <h2>
+            A Better Way to<br>
+            <span>Stay Connected.</span>
+        </h2>
+
+        <p>
+            From class schedules to campus resources,
+            Smart Campus helps students access the
+            information and services they need.
+        </p>
+
+        <a href="{{ url_for('auth.register') }}"
+           class="btn-primary">
+            Join Smart Campus →
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- FINAL CTA -->
+
+<section class="cta-section">
+
+    <span class="section-tag">GET CONNECTED</span>
+
+    <h2>
+        Your Campus Journey<br>
+        Starts Here.
+    </h2>
+
+    <p>
+        Create your student account and access
+        university services through Smart Campus.
+    </p>
+
+    <a href="{{ url_for('auth.register') }}"
+       class="btn-dark">
+        Register Now →
+    </a>
+
+</section>
+
+{% endblock %}

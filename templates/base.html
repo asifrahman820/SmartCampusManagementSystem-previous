@@ -1,0 +1,433 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Smart Campus Management System">
+
+    <title>
+        {% block title %}
+            Smart Campus Management System
+        {% endblock %}
+    </title>
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Main CSS -->
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css', v=3) }}">
+
+    <!-- Shared Inline Styling -->
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f8f9f6;
+            color: #293b31;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        /* HEADER */
+
+        .main-header {
+            width: 100%;
+            background: #ffffff;
+            border-bottom: 1px solid #e8ece7;
+            box-shadow: 0 3px 12px rgba(23,75,55,0.05);
+            position: relative;
+            z-index: 100;
+        }
+
+        .header-container {
+            width: 90%;
+            max-width: 1450px;
+            min-height: 75px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 25px;
+        }
+
+        /* LOGO */
+
+        .logo a {
+            display: flex;
+            align-items: center;
+            color: #174b37;
+            text-decoration: none;
+            font-family: 'Outfit', sans-serif;
+            font-size: 22px;
+            font-weight: 800;
+            white-space: nowrap;
+        }
+
+        .logo-highlight {
+            color: #e9a45b;
+        }
+
+        /* NAVIGATION */
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-wrap: wrap;
+            gap: 7px;
+        }
+
+        .main-nav > a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 11px 14px;
+            background: #f5f7f3;
+            border: 1px solid #e5eae3;
+            border-radius: 7px;
+            color: #174b37;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            transition: 0.25s ease;
+        }
+
+        .main-nav > a:hover {
+            background: #174b37;
+            border-color: #174b37;
+            color: #ffffff;
+            transform: translateY(-2px);
+        }
+
+        /* LOGOUT */
+
+        .logout-form {
+            display: inline-flex;
+            margin: 0;
+        }
+
+        .logout-btn {
+            padding: 11px 17px;
+            background: #e9a45b;
+            border: 1px solid #e9a45b;
+            border-radius: 7px;
+            color: #174b37;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.25s ease;
+        }
+
+        .logout-btn:hover {
+            background: #174b37;
+            border-color: #174b37;
+            color: #ffffff;
+        }
+
+        /* MAIN CONTENT */
+
+        main.container {
+            width: 100%;
+            min-height: 65vh;
+            margin: 0 auto;
+        }
+
+        /* FLASH MESSAGES */
+
+        .flash-container {
+            width: 90%;
+            max-width: 1250px;
+            margin: 20px auto;
+        }
+
+        .alert {
+            padding: 14px 18px;
+            margin-bottom: 12px;
+            border-radius: 7px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .alert.success {
+            background: #e2f2e6;
+            color: #247044;
+            border: 1px solid #c8e5d0;
+        }
+
+        .alert.error {
+            background: #fbe8e5;
+            color: #b33d32;
+            border: 1px solid #f2d1cb;
+        }
+
+        /* FOOTER */
+
+        .main-footer {
+            width: 100%;
+            margin-top: 60px;
+            background: #103b2d;
+            color: #ffffff;
+        }
+
+        .footer-content {
+            width: 90%;
+            max-width: 1250px;
+            margin: auto;
+            padding: 35px 0;
+        }
+
+        .footer-content h3 {
+            margin: 0 0 10px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 20px;
+        }
+
+        .footer-content p {
+            margin: 6px 0;
+            color: #d5e1d9;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 1050px) {
+
+            .header-container {
+                padding: 15px 0;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .main-nav {
+                justify-content: flex-start;
+                width: 100%;
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .header-container {
+                width: 94%;
+            }
+
+            .main-nav {
+                gap: 6px;
+            }
+
+            .main-nav > a {
+                padding: 9px 10px;
+                font-size: 11px;
+            }
+
+            .logout-btn {
+                padding: 9px 12px;
+                font-size: 11px;
+            }
+
+            .footer-content {
+                width: 94%;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+    <!-- HEADER AND NAVIGATION -->
+
+    <header class="main-header">
+
+        <div class="header-container">
+
+            <div class="logo">
+
+                <a href="{{ url_for('home') }}">
+                    Smart<span class="logo-highlight">Campus</span>
+                </a>
+
+            </div>
+
+
+            <nav class="main-nav">
+
+                <a href="{{ url_for('home') }}">
+                    Home
+                </a>
+
+
+                {% if session.get('user_id') %}
+
+
+                    <!-- STUDENT NAVIGATION -->
+
+                    {% if session.get('role') == 'student' %}
+
+                        <a href="{{ url_for('student.dashboard') }}">
+                            Dashboard
+                        </a>
+
+                        <a href="{{ url_for('student.profile') }}">
+                            Profile
+                        </a>
+
+                        <a href="{{ url_for('timetable.list_timetable') }}">
+                            Timetable
+                        </a>
+
+                    {% endif %}
+
+
+                    <!-- STAFF NAVIGATION -->
+
+                    {% if session.get('role') == 'staff' %}
+
+                        <a href="{{ url_for('staff.dashboard') }}">
+                            Dashboard
+                        </a>
+
+                        <a href="{{ url_for('student.list_students') }}">
+                            Students
+                        </a>
+
+                        <a href="{{ url_for('staff.manage_staff') }}">
+                            Staff
+                        </a>
+
+                        <a href="{{ url_for('attendance.list_attendance') }}">
+                            Attendance
+                        </a>
+
+                        <a href="{{ url_for('timetable.list_timetable') }}">
+                            Timetable
+                        </a>
+
+                    {% endif %}
+
+
+                    <!-- LOGOUT -->
+
+                    <form method="POST"
+                          action="{{ url_for('auth.logout') }}"
+                          class="logout-form">
+
+                        <input type="hidden"
+                               name="csrf_token"
+                               value="{{ csrf_token() }}">
+
+                        <button type="submit" class="logout-btn">
+                            Logout
+                        </button>
+
+                    </form>
+
+
+                {% else %}
+
+
+                    <!-- GUEST NAVIGATION -->
+
+                    <a href="{{ url_for('auth.login') }}">
+                        Login
+                    </a>
+
+                    <a href="{{ url_for('auth.register') }}">
+                        Register
+                    </a>
+
+
+                {% endif %}
+
+            </nav>
+
+        </div>
+
+    </header>
+
+
+    <!-- FLASH MESSAGES -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            <div class="flash-container">
+
+                {% for category, message in messages %}
+
+                    <div class="alert {{ category }}" role="alert">
+                        {{ message }}
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% endif %}
+
+    {% endwith %}
+
+
+    <!-- PAGE CONTENT -->
+
+    <main class="container">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+
+    <footer class="main-footer">
+
+        <div class="footer-content">
+
+            <h3>Smart Campus Management System</h3>
+
+            <p>
+                University Campus Services Portal
+            </p>
+
+            <p>
+                &copy; 2026 Smart Campus. All Rights Reserved.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,298 @@
+
+{% extends "base.html" %}
+
+{% block title %}Staff Dashboard | Smart Campus{% endblock %}
+
+{% block content %}
+
+<section class="staff-dashboard">
+
+    <!-- WELCOME BANNER -->
+
+    <div class="staff-welcome-banner">
+
+        <div class="staff-welcome-content">
+
+            <span class="dashboard-label">
+                SMART CAMPUS STAFF PORTAL
+            </span>
+
+            <h1>
+                Welcome Back,
+                <span>{{ session.get('user_name', 'Staff Member') }}</span>
+            </h1>
+
+            <p>
+                Manage students, staff, academic activities and
+                campus services from your administration dashboard.
+            </p>
+
+            <div class="welcome-actions">
+
+                <a href="{{ url_for('student.list_students') }}"
+                   class="dashboard-primary-btn">
+                    View Students
+                    <span>→</span>
+                </a>
+
+                <a href="{{ url_for('attendance.list_attendance') }}"
+                   class="dashboard-secondary-btn">
+                    Manage Attendance
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="staff-welcome-decoration">
+
+            <div class="decoration-circle circle-one"></div>
+            <div class="decoration-circle circle-two"></div>
+
+            <div class="welcome-icon-box">
+                <span>SC</span>
+                <small>STAFF</small>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- DASHBOARD INTRODUCTION -->
+
+    <div class="dashboard-section-heading">
+
+        <div>
+            <span class="section-tag">OVERVIEW</span>
+            <h2>Staff Dashboard</h2>
+            <p>Access and manage all major campus operations.</p>
+        </div>
+
+    </div>
+
+
+    <!-- QUICK STATISTICS -->
+
+    <div class="staff-stats-grid">
+
+        <div class="staff-stat-card">
+
+            <div class="stat-icon stat-green">ST</div>
+
+            <div>
+                <span>Student Management</span>
+                <h3>Students</h3>
+                <small>View student records</small>
+            </div>
+
+        </div>
+
+
+        <div class="staff-stat-card">
+
+            <div class="stat-icon stat-orange">SF</div>
+
+            <div>
+                <span>Staff Management</span>
+                <h3>Staff</h3>
+                <small>Manage staff accounts</small>
+            </div>
+
+        </div>
+
+
+        <div class="staff-stat-card">
+
+            <div class="stat-icon stat-green">AT</div>
+
+            <div>
+                <span>Academic Records</span>
+                <h3>Attendance</h3>
+                <small>Manage attendance records</small>
+            </div>
+
+        </div>
+
+
+        <div class="staff-stat-card">
+
+            <div class="stat-icon stat-orange">RB</div>
+
+            <div>
+                <span>Campus Services</span>
+                <h3>Bookings</h3>
+                <small>Review room requests</small>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MANAGEMENT MODULES -->
+
+    <div class="dashboard-section-heading module-heading">
+
+        <div>
+            <span class="section-tag">CAMPUS OPERATIONS</span>
+            <h2>Management Modules</h2>
+            <p>Select a module to access its management features.</p>
+        </div>
+
+    </div>
+
+
+    <div class="staff-module-grid">
+
+
+        <!-- STAFF MANAGEMENT -->
+
+        <div class="staff-module-card">
+
+            <div class="module-card-top">
+                <div class="module-icon module-green">SF</div>
+                <span class="module-number">01</span>
+            </div>
+
+            <h3>Staff Management</h3>
+
+            <p>
+                View staff details and manage university staff accounts.
+            </p>
+
+            <a href="{{ url_for('staff.manage_staff') }}"
+               class="module-link">
+                Manage Staff
+                <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- STUDENT RECORDS -->
+
+        <div class="staff-module-card">
+
+            <div class="module-card-top">
+                <div class="module-icon module-orange">ST</div>
+                <span class="module-number">02</span>
+            </div>
+
+            <h3>Student Records</h3>
+
+            <p>
+                Access student information and review registered
+                student profiles.
+            </p>
+
+            <a href="{{ url_for('student.list_students') }}"
+               class="module-link">
+                View Students
+                <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- ATTENDANCE -->
+
+        <div class="staff-module-card">
+
+            <div class="module-card-top">
+                <div class="module-icon module-green">AT</div>
+                <span class="module-number">03</span>
+            </div>
+
+            <h3>Attendance Management</h3>
+
+            <p>
+                Record, update and monitor student attendance.
+            </p>
+
+            <a href="{{ url_for('attendance.list_attendance') }}"
+               class="module-link">
+                Manage Attendance
+                <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- TIMETABLE -->
+
+        <div class="staff-module-card">
+
+            <div class="module-card-top">
+                <div class="module-icon module-orange">TT</div>
+                <span class="module-number">04</span>
+            </div>
+
+            <h3>Timetable Management</h3>
+
+            <p>
+                Create class schedules and organise academic
+                timetable information.
+            </p>
+
+            <a href="{{ url_for('timetable.list_timetable') }}"
+               class="module-link">
+                Manage Timetable
+                <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- ADD STAFF -->
+
+        <div class="staff-module-card add-staff-card">
+
+            <div class="module-card-top">
+                <div class="module-icon module-orange">+</div>
+                <span class="module-number">08</span>
+            </div>
+
+            <h3>Add New Staff</h3>
+
+            <p>
+                Create a new staff login account for university
+                administration.
+            </p>
+
+            <a href="{{ url_for('staff.add_staff') }}"
+               class="module-link">
+                Add New Staff
+                <span>→</span>
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+    <!-- BOTTOM INFORMATION SECTION -->
+
+    <div class="staff-dashboard-footer">
+
+        <div>
+            <span class="section-tag">SMART CAMPUS</span>
+
+            <h3>Everything in one place.</h3>
+
+            <p>
+                Use the administration modules to keep campus
+                operations organised and accessible.
+            </p>
+        </div>
+
+        <div class="footer-decoration">
+            <span>SC</span>
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

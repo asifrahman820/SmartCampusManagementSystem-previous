@@ -1,0 +1,145 @@
+
+{% extends "base.html" %}
+
+{% block title %}Login | Smart Campus{% endblock %}
+
+{% block content %}
+
+<section class="login-page">
+
+    <!-- LEFT IMAGE SECTION -->
+
+    <div class="login-image-section">
+
+        <div class="login-image-overlay"></div>
+
+        <div class="login-image-content">
+
+            <span class="section-tag">
+                SMART CAMPUS MANAGEMENT SYSTEM
+            </span>
+
+            <h1>
+                Welcome Back<br>
+                to Your <span>Campus.</span>
+            </h1>
+
+            <p>
+                Stay connected with your university.
+                Access academic information, manage campus
+                services and make your student experience easier.
+            </p>
+
+            <div class="login-image-note">
+                Your campus services, all in one place.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT LOGIN SECTION -->
+
+    <div class="login-form-section">
+
+        <div class="login-card">
+
+            <div class="login-logo">
+                <span class="login-logo-icon">SC</span>
+                <span>Smart<span>Campus</span></span>
+            </div>
+
+            <div class="login-heading">
+
+                <span class="section-tag">STUDENT PORTAL</span>
+
+                <h2>Account Login</h2>
+
+                <p>
+                    Sign in to access your campus account.
+                </p>
+
+            </div>
+
+
+            <form method="POST"
+                  action="{{ url_for('auth.login') }}"
+                  class="login-form">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+
+                <div class="login-input-group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="Enter your email address"
+                           maxlength="120"
+                           autocomplete="email"
+                           required>
+
+                </div>
+
+
+                <div class="login-input-group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Enter your password"
+                           autocomplete="current-password"
+                           required>
+
+                </div>
+
+
+                <button type="submit" class="login-submit-btn">
+                    Sign In
+                    <span>→</span>
+                </button>
+
+            </form>
+
+
+            <div class="login-divider">
+                <span>NEW TO SMART CAMPUS?</span>
+            </div>
+
+
+            <div class="login-register">
+
+                <p>
+                    Don't have a student account?
+                </p>
+
+                <a href="{{ url_for('auth.register') }}"
+                   class="register-link">
+                    Create Student Account
+                </a>
+
+            </div>
+
+
+            <div class="login-security-note">
+                Your campus account is protected.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

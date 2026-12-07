@@ -1,0 +1,295 @@
+
+{% extends "base.html" %}
+
+{% block title %}Staff Account | Smart Campus{% endblock %}
+
+{% block content %}
+
+<section class="staff-form-page">
+
+    <!-- PAGE BANNER -->
+
+    <div class="staff-form-banner">
+
+        <div class="staff-form-banner-content">
+
+            <span class="dashboard-label">
+                SMART CAMPUS ADMINISTRATION
+            </span>
+
+            <h1>
+                {% if staff %}
+                    Update Staff <span>Details.</span>
+                {% else %}
+                    Add New <span>Staff Member.</span>
+                {% endif %}
+            </h1>
+
+            <p>
+                {% if staff %}
+                    Update the staff member's personal and department information.
+                {% else %}
+                    Create a staff account to provide access to the campus
+                    administration system.
+                {% endif %}
+            </p>
+
+        </div>
+
+        <div class="staff-form-banner-icon">
+            <span>SC</span>
+            <small>STAFF</small>
+        </div>
+
+    </div>
+
+
+    <!-- FORM SECTION -->
+
+    <div class="staff-form-layout">
+
+        <div class="staff-form-card">
+
+            <div class="staff-form-heading">
+
+                <div>
+                    <span class="section-tag">
+                        STAFF INFORMATION
+                    </span>
+
+                    <h2>
+                        {% if staff %}
+                            Edit Staff Details
+                        {% else %}
+                            Create Staff Account
+                        {% endif %}
+                    </h2>
+
+                    <p>
+                        {% if staff %}
+                            Modify the information below and save your changes.
+                        {% else %}
+                            Complete the form below to register a new staff member.
+                        {% endif %}
+                    </p>
+                </div>
+
+                <div class="staff-form-icon">
+                    {% if staff %}ED{% else %}+{% endif %}
+                </div>
+
+            </div>
+
+
+            <form method="POST" class="staff-account-form">
+
+                <input type="hidden"
+                       name="csrf_token"
+                       value="{{ csrf_token() }}">
+
+
+                <!-- PERSONAL INFORMATION -->
+
+                <div class="staff-form-section-title">
+                    <span>01</span>
+                    Personal Information
+                </div>
+
+
+                <div class="staff-field">
+
+                    <label for="full_name">
+                        Full Name <span>*</span>
+                    </label>
+
+                    <input type="text"
+                           id="full_name"
+                           name="full_name"
+                           value="{{ staff.full_name if staff else '' }}"
+                           placeholder="Enter full name"
+                           maxlength="100"
+                           autocomplete="name"
+                           required>
+
+                </div>
+
+
+                {% if not staff %}
+
+                    <div class="staff-field">
+
+                        <label for="email">
+                            Email Address <span>*</span>
+                        </label>
+
+                        <input type="email"
+                               id="email"
+                               name="email"
+                               placeholder="Enter staff email address"
+                               maxlength="120"
+                               autocomplete="email"
+                               required>
+
+                    </div>
+
+
+                    <div class="staff-field">
+
+                        <label for="password">
+                            Account Password <span>*</span>
+                        </label>
+
+                        <input type="password"
+                               id="password"
+                               name="password"
+                               placeholder="Minimum 8 characters"
+                               minlength="8"
+                               autocomplete="new-password"
+                               required>
+
+                        <small>
+                            Use a password containing at least 8 characters.
+                        </small>
+
+                    </div>
+
+                {% endif %}
+
+
+                <!-- CONTACT INFORMATION -->
+
+                <div class="staff-form-section-title">
+                    <span>02</span>
+                    Contact and Department
+                </div>
+
+
+                <div class="staff-field">
+
+                    <label for="phone">
+                        Phone Number
+                    </label>
+
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           value="{{ staff.phone if staff else '' }}"
+                           placeholder="Enter phone number"
+                           maxlength="20"
+                           autocomplete="tel">
+
+                </div>
+
+
+                <div class="staff-field">
+
+                    <label for="department">
+                        Department
+                    </label>
+
+                    <input type="text"
+                           id="department"
+                           name="department"
+                           value="{{ staff.department if staff else '' }}"
+                           placeholder="Enter department"
+                           maxlength="100">
+
+                </div>
+
+
+                <!-- FORM ACTIONS -->
+
+                <div class="staff-form-actions">
+
+                    <button type="submit"
+                            class="staff-save-btn">
+
+                        {% if staff %}
+                            Update Staff Details
+                        {% else %}
+                            Create Staff Account
+                        {% endif %}
+
+                        <span>→</span>
+
+                    </button>
+
+                    <a href="{{ url_for('staff.manage_staff') }}"
+                       class="staff-cancel-btn">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+
+        <!-- INFORMATION PANEL -->
+
+        <aside class="staff-form-info">
+
+            <div class="staff-info-icon">SC</div>
+
+            <span class="section-tag">
+                STAFF MANAGEMENT
+            </span>
+
+            <h3>
+                {% if staff %}
+                    Keep Staff Information Updated
+                {% else %}
+                    Building Your Campus Team
+                {% endif %}
+            </h3>
+
+            <p>
+                {% if staff %}
+                    Keeping staff information accurate helps maintain
+                    organised university administration records.
+                {% else %}
+                    Register staff members to support academic activities
+                    and campus administration.
+                {% endif %}
+            </p>
+
+            <div class="staff-info-divider"></div>
+
+            <div class="staff-info-point">
+                <span>01</span>
+                <div>
+                    <strong>Personal Details</strong>
+                    <small>Maintain accurate staff information.</small>
+                </div>
+            </div>
+
+            <div class="staff-info-point">
+                <span>02</span>
+                <div>
+                    <strong>Contact Information</strong>
+                    <small>Keep contact details accessible.</small>
+                </div>
+            </div>
+
+            <div class="staff-info-point">
+                <span>03</span>
+                <div>
+                    <strong>Department Records</strong>
+                    <small>Organise staff by department.</small>
+                </div>
+            </div>
+
+            <a href="{{ url_for('staff.manage_staff') }}"
+               class="staff-back-link">
+                View All Staff
+                <span>→</span>
+            </a>
+
+        </aside>
+
+    </div>
+
+</section>
+
+{% endblock %}
